@@ -1,0 +1,11 @@
+{
+  "name": "cartograph-dev",
+  "displayName": "Cartograph Dev",
+  "version": "0.1.0",
+  "description": "Skills and subagents for working on Cartograph and with it: change design models, the core or an add-on, and scaffold a new add-on the host loads by name.",
+  "author": { "name": "Zak", "url": "https://github.com/zakariahere" },
+  "homepage": "https://github.com/zakariahere/cartograph-plugin",
+  "repository": "https://github.com/zakariahere/cartograph-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["cartograph", "architecture", "software-design", "design-models", "add-ons", "scaffold"]
+}

@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Cartograph's main moves on its own: catch a contract drift within a week, not at the next scaffold.
+  schedule:
+    - cron: "17 6 * * 1"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    name: Plugin and scaffold
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Validate the plugin and the marketplace
+        run: npx -y @anthropic-ai/claude-code plugin validate . --strict
+
+  cartograph:
+    name: Scaffold inside Cartograph main
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: plugin
+      - uses: actions/checkout@v7
+        with:
+          repository: zakariahere/cartograph
+          path: cartograph
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartograph/package-lock.json
+      - run: npm ci
+        working-directory: cartograph
+      - name: Scaffold an add-on with every option
+        working-directory: cartograph
+        run: node ../plugin/scripts/new-addon.mjs ci-probe --kinds service,queue,store --edges "sends:service>queue,reads:service>store" --bridges --lens --tool
+      - name: Link it as a workspace package
+        working-directory: cartograph
+        run: npm install --no-audit --no-fund
+      - name: Its own tests
+        working-directory: cartograph
+        run: npx vitest run packages/addon-ci-probe
+      - name: Type check, build and load it like the shipped host
+        working-directory: cartograph
+        run: |
+          if [ ! -f packages/core/src/plugins.ts ]; then
+            echo "::notice::Cartograph main has no add-on loader yet: type check and load skipped"
+            exit 0
+          fi
+          npm run typecheck
+          node scripts/build.mjs --packages
+          node ../plugin/test/load-in-host.mjs ci-probe '{"targets":["kafka.topic"]}'

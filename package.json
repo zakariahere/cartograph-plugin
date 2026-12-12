@@ -1,0 +1,14 @@
+{
+  "name": "cartograph-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Claude Code plugin for changing Cartograph designs, its core and add-ons, and scaffolding new add-ons.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test --no-warnings \"test/*.test.mjs\""
+  }
+}

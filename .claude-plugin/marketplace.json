@@ -1,0 +1,15 @@
+{
+  "name": "cartograph-plugin",
+  "description": "Claude Code tooling for Cartograph, the AI-first software design tool.",
+  "owner": {
+    "name": "Zak",
+    "url": "https://github.com/zakariahere"
+  },
+  "plugins": [
+    {
+      "name": "cartograph-dev",
+      "source": "./",
+      "description": "Change Cartograph design models, the core or an add-on, and scaffold new add-ons."
+    }
+  ]
+}
