@@ -13,7 +13,9 @@ judgment as data. You do not write code. You return a spec.
 
 In the Cartograph repo you are pointed at (or github.com/zakariahere/cartograph), read:
 `packages/core/src/addon.ts` (the contract), one or two existing add-ons' `src/kinds.ts` and
-`src/rules.ts` (Kafka is the smallest; CQRS shows bridges; the agents add-on shows a large one), their
+`src/rules.ts` (Kafka is the smallest; CQRS shows bridges; the agents add-on shows a large one; ADK, in
+the cartograph-addons repo, shows a framework's own vocabulary: kinds named after its classes, edges
+after the constructor arguments that wire them, and an overlay for what a box cannot show), their
 judgment skills under `plugins/cartograph/skills/`, and `packages/addon-reliability/src/port.ts` for
 the lens vocabulary. Match their level of opinion and their terseness.
 
