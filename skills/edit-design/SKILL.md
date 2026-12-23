@@ -21,9 +21,10 @@ architect would, and to leave the model valid.
    progress: never rewrite or reformat such a file; change it only through the tools, which append ops.
 4. If the user has the view open, `comment_list` first: open threads often hold a decision already
    taken. Load this plugin's sibling skills when a domain is involved (the per-add-on skills such as
-   `kafka-design`, `cqrs-design`, `mongo-design`, `agent-design`, `adk-design`, `reliability-review`,
-   `design-room` ship with Cartograph's own plugin and the `cartograph-addons` plugin). Agents built on
-   Google's ADK go in the `adk` add-on, in ADK's own class names; other agents in `agents`.
+   `kafka-design`, `cqrs-design`, `mongo-design`, `agent-design`, `adk-design`, `langchain-design`,
+   `reliability-review`, `design-room` ship with Cartograph's own plugin and the `cartograph-addons`
+   plugin). Agents built on Google's ADK go in the `adk` add-on, and those on LangChain, LangGraph or
+   Deep Agents in `langchain`, each in the framework's own class names; other agents in `agents`.
 
 ## Change it
 

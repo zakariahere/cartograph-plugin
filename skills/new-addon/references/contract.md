@@ -103,7 +103,7 @@ that is not enabled is simply not offered.
 The generic tools (`model_outline`, `model_get`, `model_query`, `model_validate`, ...) cover reading.
 An add-on tool earns its place when one question would otherwise take several calls plus domain
 knowledge to combine them: `kafka_check_ordering`, `cqrs_trace`, `mongo_plan`, `agents_budget`,
-and `adk_python`, which writes the code skeleton a design stands for.
+and `adk_python` and `langchain_python`, which write the code skeleton a design stands for.
 
 ```ts
 { name: "acme_trace", description: "Acme only. <the question>. Use it instead of chaining model_get when <...>.",
