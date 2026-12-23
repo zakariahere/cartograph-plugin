@@ -1,6 +1,6 @@
 ---
 name: change-addon
-description: Change an existing Cartograph add-on (Kafka, MongoDB, CQRS, agents, Google ADK, the reliability lens, or a third-party one) - add or change a kind, a prop or its default, an edge, a rule, a tool, the palette, render hints, a bridge option, or its reliability-lens adapter, with tests and docs that keep up. Use when the user asks to teach an add-on something, fix a false positive or a missed finding, or change what an add-on allows.
+description: Change an existing Cartograph add-on (Kafka, MongoDB, CQRS, agents, Google ADK, LangChain, the reliability lens, or a third-party one) - add or change a kind, a prop or its default, an edge, a rule, a tool, the palette, render hints, a bridge option, or its reliability-lens adapter, with tests and docs that keep up. Use when the user asks to teach an add-on something, fix a false positive or a missed finding, or change what an add-on allows.
 argument-hint: <add-on id> <what to change>
 ---
 

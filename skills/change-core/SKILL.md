@@ -15,7 +15,7 @@ bar), `provider-openai`, `server` (the entry Claude Code starts). Docs in `docs/
 
 1. **The core names no domain.** No kind name, add-on id or domain word in `core`, `mcp`, `web` or
    `server`. If the core needs to know something about a domain, it becomes a field of the `AddOn`
-   contract that add-ons fill. `grep` for `kafka|mongo|cqrs|agents|adk` in what you touched.
+   contract that add-ons fill. `grep` for `kafka|mongo|cqrs|agents|adk|langchain` in what you touched.
 2. **Canonical JSONL.** A model file is one line per group, element, edge; header first, each sorted
    by id, keys in a fixed order, props sorted, no whitespace, LF, final newline, no version or
    timestamp. Load then save is byte-identical. A change to `jsonl.ts` must keep that, with a test.

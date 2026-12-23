@@ -16,8 +16,9 @@ available, say so in one line and review the `.cg.jsonl` file and the add-ons' s
 3. `reliability_score` when the lens is on: the worst flows first.
 4. The domain tools on what matters most: `cqrs_trace` on the commands that move money or state,
    `kafka_check_ordering` on topics with `ordering=per-key`, `mongo_plan` on hot collections,
-   `agents_budget` on top-level agents, `adk_python` on an ADK design (every TODO it leaves that is
-   not a function body is a decision the design has not made).
+   `agents_budget` on top-level agents, `adk_python` on an ADK design and
+   `langchain_python` on a LangChain, LangGraph or Deep Agents one (every TODO they leave that is not a
+   function body is a decision the design has not made).
 5. `model_get` on whatever the above points at, and `comment_list` to see what the team already decided.
 6. `model_diff(sinceVersion)` when you are reviewing a change, to keep the review on what changed.
 
