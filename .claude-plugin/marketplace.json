@@ -10,6 +10,15 @@
       "name": "cartograph-dev",
       "source": "./",
       "description": "Change Cartograph design models, the core or an add-on, and scaffold new add-ons."
+    },
+    {
+      "name": "cartograph-addons",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/zakariahere/cartograph-addons.git",
+        "path": "plugins/cartograph-addons"
+      },
+      "description": "One design skill per add-on: Kafka, MongoDB, CQRS, AI agents, Google ADK, and LangChain with LangGraph, Deep Agents and LangSmith."
     }
   ]
 }
